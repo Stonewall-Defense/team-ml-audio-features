@@ -3,7 +3,7 @@
 ###############################################################################
 from enum import Enum
 import math
-from typing import Optional
+from typing import Callable, Optional
 
 ###############################################################################
 # 3PP Imports
@@ -23,7 +23,7 @@ class ScalingType(Enum):
 ###############################################################################
 # New Functions
 ###############################################################################
-def create_scaler(scaling_type: ScalingType):
+def create_scaler(scaling_type: ScalingType) -> Callable[[torch.Tensor], torch.Tensor]:
     if scaling_type == ScalingType.LOG:
         return log_scale
     else:
