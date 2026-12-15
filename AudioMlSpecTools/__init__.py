@@ -11,3 +11,5 @@ from .util import power_of_two, scale_spec
 from .vis import plot_spectra, plot_wav, plot_with_time_domain
 from .wav import load_wav, load_raw_wav, to_mono, is_multichannel, set_audio_length, list_audio_files, save_wav, AudioEncoding, BitsPerSample, WavReader
 from .window import WindowFunction, make_window, ideal_hop_length
+from .wavelet import FixedWavelet, FixedWaveletFeatureSource
+

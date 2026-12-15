@@ -1,7 +1,7 @@
 ###############################################################################
 # Local Imports
 ###############################################################################
-from AudioMlSpecTools import load_wav, plot_with_time_domain, FlexibleFeatureChannel, FlexibleFeatureSource, FullRangeStftFeatureSource, HighPassFilter, RemoveBgSpectralSubtraction
+from AudioMlSpecTools import load_wav, plot_with_time_domain, FlexibleFeatureChannel, FlexibleFeatureSource, FullRangeStftFeatureSource, HighPassFilter, RemoveBgSpectralSubtraction, FixedWaveletFeatureSource
 
 
 ###############################################################################
@@ -30,6 +30,7 @@ CHANNELS = [
 ]
 DUAL_CHANNEL_FEATURE_SOURCE = FlexibleFeatureSource(CHANNELS, preprocessors=PREPROCESSORS, postprocessors=POSTPROCESSORS)
 DUAL_CHANNEL_FEATURE_SOURCE_BG = FlexibleFeatureSource(CHANNELS, preprocessors=PREPROCESSORS)
+WAVELET_FEATURE_SOURCE = FixedWaveletFeatureSource(128, preprocessors=PREPROCESSORS, postprocessors=POSTPROCESSORS)
 
 FULL_RANGE_FEATURE_SOURCE = FullRangeStftFeatureSource(SAMPLE_RATE, preprocessors=PREPROCESSORS, postprocessors=POSTPROCESSORS)
 
@@ -51,6 +52,10 @@ def main():
     full_range_spec = FULL_RANGE_FEATURE_SOURCE.forward(AUDIO)
     print(full_range_spec.shape)
     plot_with_time_domain(full_range_spec, AUDIO, SAMPLE_RATE, "FULL")
+
+    wavelet_spec = WAVELET_FEATURE_SOURCE.forward(AUDIO)
+    print(wavelet_spec.shape)
+    plot_with_time_domain(wavelet_spec, AUDIO, SAMPLE_RATE, "FULL")
 
 
 if __name__ == "__main__":
